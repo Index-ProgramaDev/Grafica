@@ -11,10 +11,10 @@ import {
   Clock,
 } from "lucide-react";
 
-const LOGO_URL = "/logo-grafica-avenida.svg";
+const LOGO_URL = "/logo-grafica-avenida.png";
 const WHATSAPP_NUMBER = "5581998642371"; // Número demonstrativo; substitua pelo contato real.
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Olá! Vim pelo site da Gráfica Avenida e gostaria de um orçamento."
+  "Olá! Vim pelo site da Gráfica Avenida e gostaria de um orçamento.",
 )}`;
 
 export const Route = createFileRoute("/")({
@@ -43,17 +43,20 @@ const servicos = [
   {
     icon: CreditCard,
     titulo: "Cartões de Visita",
-    descricao: "Couché, verniz, laminação e cortes especiais para causar a melhor primeira impressão.",
+    descricao:
+      "Couché, verniz, laminação e cortes especiais para causar a melhor primeira impressão.",
   },
   {
     icon: Flag,
     titulo: "Banners & Wind Banners",
-    descricao: "Lonas resistentes e wind banners com estrutura completa para destacar seu negócio na rua.",
+    descricao:
+      "Lonas resistentes e wind banners com estrutura completa para destacar seu negócio na rua.",
   },
   {
     icon: Sticker,
     titulo: "Adesivos & Rótulos",
-    descricao: "Adesivos recortados, em metro ou personalizados para vitrines, veículos e embalagens.",
+    descricao:
+      "Adesivos recortados, em metro ou personalizados para vitrines, veículos e embalagens.",
   },
   {
     icon: Signpost,
@@ -84,7 +87,8 @@ const trabalhos = [
   {
     imagem:
       "https://images.unsplash.com/photo-1623305464543-b224da93e482?auto=format&fit=crop&w=1200&q=80",
-    fonte: "https://unsplash.com/photos/a-stack-of-white-cards-sitting-on-top-of-each-other-opXRu1FY-1s",
+    fonte:
+      "https://unsplash.com/photos/a-stack-of-white-cards-sitting-on-top-of-each-other-opXRu1FY-1s",
     credito: "Mediamodifier / Unsplash",
     titulo: "Cartões e impressos",
     descricao: "Cartões de visita e materiais impressos.",
@@ -99,7 +103,13 @@ const trabalhos = [
   },
 ];
 
-function WhatsAppButton({ className = "", children }: { className?: string; children: React.ReactNode }) {
+function WhatsAppButton({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
     <a
       href={WHATSAPP_URL}
@@ -126,9 +136,15 @@ function Index() {
             </span>
           </div>
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#servicos" className="transition-colors hover:text-foreground">Serviços</a>
-            <a href="#trabalhos" className="transition-colors hover:text-foreground">Trabalhos</a>
-            <a href="#contato" className="transition-colors hover:text-foreground">Contato</a>
+            <a href="#servicos" className="transition-colors hover:text-foreground">
+              Serviços
+            </a>
+            <a href="#trabalhos" className="transition-colors hover:text-foreground">
+              Trabalhos
+            </a>
+            <a href="#contato" className="transition-colors hover:text-foreground">
+              Contato
+            </a>
           </nav>
           <WhatsAppButton className="!px-4 !py-2 text-sm">Orçamento</WhatsAppButton>
         </div>
@@ -139,12 +155,18 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--color-brand-orange)_0%,transparent_55%)] opacity-15" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-brand-blue)_0%,transparent_55%)] opacity-15" />
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center md:py-28">
-          <img src={LOGO_URL} alt="Gráfica Avenida" className="mb-8 size-28 rounded-full shadow-xl md:size-36" />
+          <img
+            src={LOGO_URL}
+            alt="Gráfica Avenida"
+            className="mb-8 size-28 rounded-full shadow-xl md:size-36"
+          />
           <h1 className="max-w-3xl text-balance font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-            Sua ideia impressa com <span className="text-primary">qualidade</span> e <span className="text-accent">rapidez</span>
+            Sua ideia impressa com <span className="text-primary">qualidade</span> e{" "}
+            <span className="text-accent">rapidez</span>
           </h1>
           <p className="mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-            Cartões, banners, adesivos, placas e comunicação visual completa para o seu negócio se destacar.
+            Cartões, banners, adesivos, placas e comunicação visual completa para o seu negócio se
+            destacar.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <WhatsAppButton>Pedir orçamento no WhatsApp</WhatsAppButton>
@@ -191,7 +213,8 @@ function Index() {
             Impressão <span className="text-accent">em destaque</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
-            Fotos ilustrativas de impressão, cartões e adesivos. Clique em uma imagem para ver a fonte original.
+            Fotos ilustrativas de impressão, cartões e adesivos. Clique em uma imagem para ver a
+            fonte original.
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {trabalhos.map((t) => (
@@ -200,7 +223,12 @@ function Index() {
                 className="group overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="aspect-[3/4] overflow-hidden">
-                  <a href={t.fonte} target="_blank" rel="noopener noreferrer" aria-label={`Ver foto original: ${t.titulo}`}>
+                  <a
+                    href={t.fonte}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ver foto original: ${t.titulo}`}
+                  >
                     <img
                       src={t.imagem}
                       alt={t.titulo}
@@ -212,7 +240,12 @@ function Index() {
                 <figcaption className="p-5">
                   <h3 className="font-display text-lg font-bold">{t.titulo}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{t.descricao}</p>
-                  <a href={t.fonte} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-primary underline underline-offset-4">
+                  <a
+                    href={t.fonte}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-xs text-primary underline underline-offset-4"
+                  >
                     Foto: {t.credito}
                   </a>
                 </figcaption>
