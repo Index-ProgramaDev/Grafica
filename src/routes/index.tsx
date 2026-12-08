@@ -11,12 +11,8 @@ import {
   Clock,
 } from "lucide-react";
 
-import logoAsset from "@/assets/logo.png.asset.json";
-import windbannerAsset from "@/assets/trabalho-windbanner.jpg.asset.json";
-import placasAsset from "@/assets/trabalho-placas.jpg.asset.json";
-import adesivosAsset from "@/assets/trabalho-adesivos.jpg.asset.json";
-
-const WHATSAPP_NUMBER = "5500000000000"; // TODO: número real da gráfica
+const LOGO_URL = "/logo-grafica-avenida.svg";
+const WHATSAPP_NUMBER = "5581998642371"; // Número demonstrativo; substitua pelo contato real.
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Olá! Vim pelo site da Gráfica Avenida e gostaria de um orçamento."
 )}`;
@@ -78,19 +74,28 @@ const servicos = [
 
 const trabalhos = [
   {
-    imagem: windbannerAsset.url,
-    titulo: "Wind Banner",
-    descricao: "Wind banner completo com estrutura para loja de autopeças.",
+    imagem:
+      "https://images.unsplash.com/photo-1503694978374-8a2fa686963a?auto=format&fit=crop&w=1200&q=80",
+    fonte: "https://unsplash.com/photos/printing-machine-Tzm3Oyu_6sk",
+    credito: "Bank Phrom / Unsplash",
+    titulo: "Impressão gráfica",
+    descricao: "Equipamento de impressão em operação.",
   },
   {
-    imagem: placasAsset.url,
-    titulo: "Placas de Sinalização",
-    descricao: "Placas de segurança e sinalização para obras e empresas.",
+    imagem:
+      "https://images.unsplash.com/photo-1623305464543-b224da93e482?auto=format&fit=crop&w=1200&q=80",
+    fonte: "https://unsplash.com/photos/a-stack-of-white-cards-sitting-on-top-of-each-other-opXRu1FY-1s",
+    credito: "Mediamodifier / Unsplash",
+    titulo: "Cartões e impressos",
+    descricao: "Cartões de visita e materiais impressos.",
   },
   {
-    imagem: adesivosAsset.url,
-    titulo: "Adesivos Personalizados",
-    descricao: "Adesivos recortados em alta definição para empresas de segurança.",
+    imagem:
+      "https://images.unsplash.com/photo-1669292618143-8e0337388811?auto=format&fit=crop&w=1200&q=80",
+    fonte: "https://unsplash.com/photos/a-box-with-a-label-on-it-E_dvFxEX9XU",
+    credito: "Sticker it / Unsplash",
+    titulo: "Etiquetas e adesivos",
+    descricao: "Etiqueta adesiva aplicada em embalagem.",
   },
 ];
 
@@ -115,7 +120,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Logo Gráfica Avenida" className="size-10 rounded-full" />
+            <img src={LOGO_URL} alt="Logo Gráfica Avenida" className="size-10 rounded-full" />
             <span className="font-display text-lg font-extrabold tracking-tight">
               Gráfica <span className="text-primary">Avenida</span>
             </span>
@@ -134,7 +139,7 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--color-brand-orange)_0%,transparent_55%)] opacity-15" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-brand-blue)_0%,transparent_55%)] opacity-15" />
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center md:py-28">
-          <img src={logoAsset.url} alt="Gráfica Avenida" className="mb-8 size-28 rounded-full shadow-xl md:size-36" />
+          <img src={LOGO_URL} alt="Gráfica Avenida" className="mb-8 size-28 rounded-full shadow-xl md:size-36" />
           <h1 className="max-w-3xl text-balance font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
             Sua ideia impressa com <span className="text-primary">qualidade</span> e <span className="text-accent">rapidez</span>
           </h1>
@@ -183,10 +188,10 @@ function Index() {
       <section id="trabalhos" className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-            Trabalhos <span className="text-accent">realizados</span>
+            Impressão <span className="text-accent">em destaque</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
-            Alguns dos projetos que já saíram das nossas máquinas.
+            Fotos ilustrativas de impressão, cartões e adesivos. Clique em uma imagem para ver a fonte original.
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {trabalhos.map((t) => (
@@ -195,16 +200,21 @@ function Index() {
                 className="group overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="aspect-[3/4] overflow-hidden">
-                  <img
-                    src={t.imagem}
-                    alt={t.titulo}
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                  <a href={t.fonte} target="_blank" rel="noopener noreferrer" aria-label={`Ver foto original: ${t.titulo}`}>
+                    <img
+                      src={t.imagem}
+                      alt={t.titulo}
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </a>
                 </div>
                 <figcaption className="p-5">
                   <h3 className="font-display text-lg font-bold">{t.titulo}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{t.descricao}</p>
+                  <a href={t.fonte} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-primary underline underline-offset-4">
+                    Foto: {t.credito}
+                  </a>
                 </figcaption>
               </figure>
             ))}
@@ -236,7 +246,7 @@ function Index() {
       {/* Footer */}
       <footer className="border-t py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center">
-          <img src={logoAsset.url} alt="Gráfica Avenida" className="size-10 rounded-full" />
+          <img src={LOGO_URL} alt="Gráfica Avenida" className="size-10 rounded-full" />
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Gráfica Avenida — Impressão e Comunicação Visual
           </p>
